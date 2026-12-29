@@ -64,18 +64,24 @@ try{$('penyelia').value=localStorage.getItem('penyelia')||''}catch(e){}
 const tkh=r=>r.tarikh.split('-').reverse().join('/');
 const now=new Date();$('tarikh').value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 async function muat(){
-  const {data,error}=await sb.from('rekod').select('*').order('dicipta',{ascending:false});
+  let data=[],error=null;
+  for(let n=0;;n+=1000){const x=await sb.from('rekod').select('*').order('dicipta',{ascending:false}).range(n,n+999);if(x.error){error=x.error;break}data.push(...x.data);if(x.data.length<1000)break}
   if(error)return say('Could not load records: '+error.message);
   rows=data;lukis();
 }
 function lukis(){
   const q=$('cari').value.trim().toLowerCase(),h=$('cariTarikh').value;
   const tapis=rows.filter(r=>(!h||r.tarikh===h)&&[r.penyelia||r.nama,r.job,r.description].join(' ').toLowerCase().includes(q));
-  const L=$('senarai');L.textContent=tapis.length?'':'No records.';
+  const L=$('senarai'),dibuka=new Set([...L.querySelectorAll('details[open]')].map(x=>x.dataset.k));L.textContent='';
+  const hari=new Date();hari.setDate(hari.getDate()-hari.getDay());
+  const ahad=new Date(hari-hari.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const tajuk=x=>{const h3=document.createElement('h3');h3.textContent=x;return h3};
+  const minggu=document.createElement('div'),arkib=document.createElement('div'),folder={};
+  L.append(tajuk('This Week'),minggu,tajuk('Archive'),arkib);
   for(const r of tapis){
     const d=document.createElement('div');d.className='row';
     d.style.flexWrap='wrap';
-    for(const g of senaraiGambar(r)){const i=new Image();i.alt='Job photo';d.append(i);foto().createSignedUrl(g,3600).then(x=>{if(x.data){i.src=x.data.signedUrl;i.onclick=()=>slaid(i)}})}
+    for(const g of senaraiGambar(r)){const i=new Image();i.alt='Job photo';i.loading='lazy';d.append(i);foto().createSignedUrl(g,3600).then(x=>{if(x.data){i.src=x.data.signedUrl;i.onclick=()=>slaid(i)}})}
     const t=document.createElement('span');t.style.minWidth='60%';t.textContent=`${r.penyelia||r.nama||'-'}, ${r.pieces} pieces, ${r.jenis} (${tkh(r)}) Customer: ${r.job||'-'}. ${r.description||''}`;
     const st=document.createElement('select');st.style.width='auto';
     for(const [v,n] of [['','No status'],['Baru Sampai','Just Arrived'],['Sudah Siap','Completed']])st.add(new Option(n,v));st.value=r.status||'';
@@ -87,7 +93,15 @@ function lukis(){
       if(senaraiGambar(r).length)await foto().remove(senaraiGambar(r));muat()};
     const e=document.createElement('button');e.textContent='Edit';
     e.onclick=()=>{edit=r;$('tarikh').value=r.tarikh;$('penyelia').value=r.penyelia||r.nama||'';$('job').value=r.job||'';$('pieces').value=r.pieces;$('jenis').value=r.jenis;$('desc').value=r.description||'';$('status').value=r.status||'';gambarBaru=[];pratonton();$('simpan').textContent='Save changes';say('Editing. New photos will be added to the existing ones.');scrollTo(0,0)};
-    d.append(t,st,e);L.append(d)}
+    d.append(t,st,e);
+    if(r.tarikh>=ahad){minggu.append(d);continue}
+    const k=r.tarikh.slice(0,7);
+    if(!folder[k]){const f=document.createElement('details'),m=document.createElement('summary');f.dataset.k=k;f.open=dibuka.has(k)||!!(q||h);f.style.cssText='border:1px solid #9ab;border-radius:6px;padding:8px;margin-bottom:8px';m.style.cssText='cursor:pointer;font-weight:700';f.append(m);folder[k]={f,m,n:0,p:0}}
+    const o=folder[k];o.f.append(d);o.n++;o.p+=r.pieces;
+    o.m.textContent=`📁 ${new Date(k+'-01T00:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'})} (${o.n} records, ${o.p} pieces)`}
+  Object.keys(folder).sort().reverse().forEach(k=>arkib.append(folder[k].f));
+  if(!minggu.children.length)minggu.textContent='No records this week.';
+  if(!arkib.children.length)arkib.textContent='Archive is empty.';
 }
 $('cari').oninput=$('cariTarikh').oninput=lukis;
 function papar(session){$('login').hidden=!!session;$('app').hidden=!session;if(session)muat()}
