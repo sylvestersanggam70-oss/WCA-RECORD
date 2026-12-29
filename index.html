@@ -1,0 +1,76 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WCA Engineering Rekod Kerja</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0d2238 url(bg.png) center/cover fixed;color:#14202e;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:640px;margin:0 auto;padding:16px}h1{color:#fff;font-size:1.3rem}
+.box{background:#fff;border-radius:8px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:600;margin-top:12px}input,select,button{font:inherit;width:100%;padding:10px;margin-top:4px;border:1px solid #9ab;border-radius:6px;background:#fff;color:#14202e}
+button{background:#f0a03c;border:0;font-weight:700;margin-top:14px;cursor:pointer}button:disabled{opacity:.5}
+.row{display:flex;gap:10px;align-items:center;border-top:1px solid #dde;padding:8px 0}.row img{width:64px;height:64px;object-fit:cover}.row span{flex:1}.row button{width:auto;margin:0;background:#eee}
+#msg{min-height:1.2em;margin:8px 0 0}
+</style></head><body><main><h1>WCA Engineering: Rekod Kerja</h1>
+<div class="box" id="login"><label>E-mel<input id="emel" type="email"></label><label>Kata laluan<input id="kata" type="password"></label><button id="masuk">Log masuk</button></div>
+<p id="msg" role="status" style="color:#fff"></p><div id="app" hidden>
+<div class="box">
+<label>Tarikh<input id="tarikh" type="date"></label>
+<label>Nama<select id="nama"><option value="">Pilih nama</option><option>Cindy</option><option>Miss Yii</option><option>Agnes</option><option>Yii Ling</option><option>A Ping</option></select></label>
+<label>Gambar<input id="gambar" type="file" accept="image/*" capture="environment"></label>
+<label>Pieces<input id="pieces" type="number" min="1" step="1" inputmode="numeric"></label>
+<label>Jenis kerja<select id="jenis"><option value="">Pilih</option><option>Repair</option><option>Create New</option></select></label>
+<button id="simpan" disabled>Simpan</button>
+</div>
+<div class="box"><button id="excel" disabled style="margin-top:0">Muat turun Excel</button><div id="senarai"></div></div>
+</div></main><script>
+// ISI DUA BARIS INI
+const SUPABASE_URL = 'https://xzzmuxlgihibqjwisebx.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_VHxry1Jl6ubzCuf2MmX5dw_OAWuuGRI';
+
+const $=i=>document.getElementById(i),say=t=>$('msg').textContent=t;
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),foto=()=>sb.storage.from('gambar');
+let rows=[];
+const tkh=r=>r.tarikh.split('-').reverse().join('/');
+const now=new Date();$('tarikh').value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+async function muat(){
+  const {data,error}=await sb.from('rekod').select('*').order('dicipta',{ascending:false});
+  if(error)return say('Gagal membaca: '+error.message);
+  rows=data;const L=$('senarai');L.textContent=rows.length?'':'Belum ada rekod.';
+  for(const r of rows){
+    const d=document.createElement('div');d.className='row';
+    if(r.gambar){const i=new Image();i.alt='Gambar kerja';d.append(i);foto().createSignedUrl(r.gambar,3600).then(x=>{if(x.data)i.src=x.data.signedUrl})}
+    const t=document.createElement('span');t.textContent=`${r.nama}, ${r.pieces} pieces, ${r.jenis} (${tkh(r)})`;
+    const b=document.createElement('button');b.textContent='Padam';
+    b.onclick=async()=>{if(b.textContent==='Padam'){b.textContent='Sahkan?';return}
+      const {error}=await sb.from('rekod').delete().eq('id',r.id);
+      if(error)return say('Gagal memadam: '+error.message);
+      if(r.gambar)await foto().remove([r.gambar]);muat()};
+    d.append(t,b);L.append(d)}
+}
+function papar(session){$('login').hidden=!!session;$('app').hidden=!session;if(session)muat()}
+sb.auth.getSession().then(x=>papar(x.data.session));
+$('masuk').onclick=async()=>{const {data,error}=await sb.auth.signInWithPassword({email:$('emel').value,password:$('kata').value});
+  if(error)return say('Log masuk gagal: '+error.message);say('');papar(data.session)};
+const kecil=f=>createImageBitmap(f).then(b=>new Promise(res=>{const k=Math.min(1,1000/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);c.toBlob(res,'image/jpeg',.75)}));
+$('simpan').disabled=false;
+$('simpan').onclick=async()=>{
+  const tarikh=$('tarikh').value,nama=$('nama').value,pieces=Number($('pieces').value),jenis=$('jenis').value,f=$('gambar').files[0];
+  if(!tarikh||!nama||!jenis||!Number.isInteger(pieces)||pieces<1)return say('Sila isi tarikh, nama, pieces dan jenis kerja.');
+  $('simpan').disabled=true;say('Menyimpan…');
+  try{let gambar=null;
+    if(f){gambar=crypto.randomUUID()+'.jpg';const u=await foto().upload(gambar,await kecil(f),{contentType:'image/jpeg'});if(u.error)throw u.error}
+    const {error}=await sb.from('rekod').insert({tarikh,nama,pieces,jenis,gambar});if(error)throw error;
+    $('gambar').value=$('pieces').value=$('jenis').value='';say('Disimpan.');muat();
+  }catch(e){say('Gagal menyimpan: '+e.message)}
+  $('simpan').disabled=false};
+$('excel').disabled=false;
+$('excel').onclick=async()=>{say('Menyediakan Excel…');
+  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Rekod');
+  ws.columns=[['Tarikh',14],['Nama',16],['Pieces',10],['Jenis kerja',16],['Gambar',18]].map(([header,width])=>({header,width}));
+  for(const r of rows){const row=ws.addRow([tkh(r),r.nama,r.pieces,r.jenis]);
+    if(r.gambar){const {data}=await foto().download(r.gambar);if(data){row.height=75;
+      const base64=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(data)});
+      ws.addImage(wb.addImage({base64,extension:'jpeg'}),{tl:{col:4,row:row.number-1},ext:{width:100,height:100}})}}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()]));a.download='rekod-wca.xlsx';a.click();say('Excel siap.')};
+</script></body></html>
