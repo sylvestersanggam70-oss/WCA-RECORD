@@ -85,16 +85,11 @@ function lukis(){
       if(senaraiGambar(r).length)await foto().remove(senaraiGambar(r));muat()};
     const e=document.createElement('button');e.textContent='Edit';
     e.onclick=()=>{edit=r;$('tarikh').value=r.tarikh;$('penyelia').value=r.penyelia||r.nama||'';$('job').value=r.job||'';$('pieces').value=r.pieces;$('jenis').value=r.jenis;$('desc').value=r.description||'';$('status').value=r.status||'';gambarBaru=[];pratonton();$('simpan').textContent='Simpan perubahan';say('Sedang edit. Gambar baru akan ditambah pada gambar lama.');scrollTo(0,0)};
-    d.append(t,st,e,b);L.append(d)}
+    d.append(t,st,e);L.append(d)}
 }
 $('cari').oninput=$('cariTarikh').oninput=lukis;
 function papar(session){$('login').hidden=!!session;$('app').hidden=!session;if(session)muat()}
-sb.auth.getSession().then(async x=>{
-  let session=x.data.session;
-  const h=decodeURIComponent(location.hash.slice(1)),n=h.indexOf('|');
-  if(!session&&n>0){const {data,error}=await sb.auth.signInWithPassword({email:h.slice(0,n),password:h.slice(n+1)});
-    if(error)say('Pautan tidak sah: '+error.message);session=data.session}
-  papar(session)});
+papar(true);
 $('masuk').onclick=async()=>{const {data,error}=await sb.auth.signInWithPassword({email:$('emel').value,password:$('kata').value});
   if(error)return say('Log masuk gagal: '+error.message);say('');papar(data.session)};
 const kecil=f=>createImageBitmap(f).then(b=>new Promise(res=>{const k=Math.min(1,1000/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);c.toBlob(res,'image/jpeg',.75)}));

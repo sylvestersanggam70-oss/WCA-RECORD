@@ -1,0 +1,12 @@
+grant select, insert on public.rekod to anon;
+grant update (tarikh, penyelia, job, pieces, jenis, description, status, gambar, gambar_semua) on public.rekod to anon;
+drop policy if exists "umum baca" on public.rekod;
+drop policy if exists "umum tambah" on public.rekod;
+drop policy if exists "umum ubah" on public.rekod;
+create policy "umum baca" on public.rekod for select to anon using (true);
+create policy "umum tambah" on public.rekod for insert to anon with check (true);
+create policy "umum ubah" on public.rekod for update to anon using (true) with check (true);
+drop policy if exists "umum lihat gambar" on storage.objects;
+drop policy if exists "umum muat naik gambar" on storage.objects;
+create policy "umum lihat gambar" on storage.objects for select to anon using (bucket_id = 'gambar');
+create policy "umum muat naik gambar" on storage.objects for insert to anon with check (bucket_id = 'gambar');
