@@ -1,9 +1,9 @@
-<!doctype html><html lang="ms"><head><meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0d2238">
-<title>WCA Engineering Rekod Kerja</title>
+<title>WCA Engineering Work Records</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <style>
@@ -29,23 +29,23 @@ body{background:linear-gradient(135deg,#0b1f4d,#3b1c78,#006d8f,#0b1f4d) fixed;ba
 h1{text-shadow:0 0 12px #2ec4f1;position:relative}.box{box-shadow:0 8px 28px #0007;border-top:5px solid #ff9f1c}
 button{background:linear-gradient(90deg,#ff9f1c,#ffd23f)}
 @media(prefers-reduced-motion:reduce){body,.gear,.paip,#latar i{animation:none}}
-</style></head><body><div id="latar" aria-hidden="true"><svg class="gear g1" viewBox="-100 -100 200 200" style="animation-duration:22s;"><polygon points="78,0 98,7 96,18 75,20 72,30 88,44 82,54 62,47 55,55 64,74 55,81 39,67 30,72 31,93 20,96 10,77 0,78 -7,98 -18,96 -20,75 -30,72 -44,88 -54,82 -47,62 -55,55 -74,64 -81,55 -67,39 -72,30 -93,31 -96,20 -77,10 -78,0 -98,-7 -96,-18 -75,-20 -72,-30 -88,-44 -82,-54 -62,-47 -55,-55 -64,-74 -55,-81 -39,-67 -30,-72 -31,-93 -20,-96 -10,-77 -0,-78 7,-98 18,-96 20,-75 30,-72 44,-88 54,-82 47,-62 55,-55 74,-64 81,-55 67,-39 72,-30 93,-31 96,-20 77,-10" fill="#ff9f1c"/><circle cx="46" cy="0" r="12" fill="#123"/><circle cx="23" cy="40" r="12" fill="#123"/><circle cx="-23" cy="40" r="12" fill="#123"/><circle cx="-46" cy="0" r="12" fill="#123"/><circle cx="-23" cy="-40" r="12" fill="#123"/><circle cx="23" cy="-40" r="12" fill="#123"/><circle r="24" fill="#123"/><circle r="11" fill="#fff"/></svg><svg class="gear g2" viewBox="-100 -100 200 200" style="animation-duration:15s;animation-direction:reverse"><polygon points="78,0 97,10 94,27 73,29 66,42 77,61 65,73 45,63 32,71 31,93 15,97 4,78 -11,77 -24,95 -40,90 -39,68 -51,59 -71,67 -82,54 -69,36 -75,22 -96,18 -98,1 -78,-7 -75,-22 -91,-37 -83,-52 -61,-48 -51,-59 -56,-80 -42,-89 -26,-74 -11,-77 -4,-98 13,-97 18,-76 32,-71 50,-84 63,-75 56,-54 66,-42 87,-44 94,-29 77,-15" fill="#2ec4f1"/><circle cx="46" cy="0" r="12" fill="#123"/><circle cx="23" cy="40" r="12" fill="#123"/><circle cx="-23" cy="40" r="12" fill="#123"/><circle cx="-46" cy="0" r="12" fill="#123"/><circle cx="-23" cy="-40" r="12" fill="#123"/><circle cx="23" cy="-40" r="12" fill="#123"/><circle r="24" fill="#123"/><circle r="11" fill="#fff"/></svg><svg class="gear g3" viewBox="-100 -100 200 200" style="animation-duration:30s;"><polygon points="78,0 98,6 97,15 76,16 74,24 91,36 88,44 68,39 63,46 76,62 70,69 52,58 46,63 53,82 45,87 32,71 24,74 25,95 16,97 8,78 0,78 -6,98 -15,97 -16,76 -24,74 -36,91 -44,88 -39,68 -46,63 -62,76 -69,70 -58,52 -63,46 -82,53 -87,45 -71,32 -74,24 -95,25 -97,16 -78,8 -78,0 -98,-6 -97,-15 -76,-16 -74,-24 -91,-36 -88,-44 -68,-39 -63,-46 -76,-62 -70,-69 -52,-58 -46,-63 -53,-82 -45,-87 -32,-71 -24,-74 -25,-95 -16,-97 -8,-78 -0,-78 6,-98 15,-97 16,-76 24,-74 36,-91 44,-88 39,-68 46,-63 62,-76 69,-70 58,-52 63,-46 82,-53 87,-45 71,-32 74,-24 95,-25 97,-16 78,-8" fill="#ff4d6d"/><circle cx="46" cy="0" r="12" fill="#123"/><circle cx="23" cy="40" r="12" fill="#123"/><circle cx="-23" cy="40" r="12" fill="#123"/><circle cx="-46" cy="0" r="12" fill="#123"/><circle cx="-23" cy="-40" r="12" fill="#123"/><circle cx="23" cy="-40" r="12" fill="#123"/><circle r="24" fill="#123"/><circle r="11" fill="#fff"/></svg><svg class="gear g4" viewBox="-100 -100 200 200" style="animation-duration:17s;animation-direction:reverse"><polygon points="78,0 98,9 95,24 73,26 68,39 80,57 70,69 50,60 39,68 41,89 26,94 14,77 0,78 -9,98 -24,95 -26,73 -39,68 -57,80 -69,70 -60,50 -68,39 -89,41 -94,26 -77,14 -78,0 -98,-9 -95,-24 -73,-26 -68,-39 -80,-57 -70,-69 -50,-60 -39,-68 -41,-89 -26,-94 -14,-77 -0,-78 9,-98 24,-95 26,-73 39,-68 57,-80 69,-70 60,-50 68,-39 89,-41 94,-26 77,-14" fill="#3ddc84"/><circle cx="46" cy="0" r="12" fill="#123"/><circle cx="23" cy="40" r="12" fill="#123"/><circle cx="-23" cy="40" r="12" fill="#123"/><circle cx="-46" cy="0" r="12" fill="#123"/><circle cx="-23" cy="-40" r="12" fill="#123"/><circle cx="23" cy="-40" r="12" fill="#123"/><circle r="24" fill="#123"/><circle r="11" fill="#fff"/></svg><b class="paip p1"></b><b class="paip p2"></b><i style="left:32%;animation-delay:-3.6s;animation-duration:3.5s;background:#3fe0ff"></i><i style="left:82%;animation-delay:-3.5s;animation-duration:5.4s;background:#3fe0ff"></i><i style="left:35%;animation-delay:-3.3s;animation-duration:3.8s;background:#3fe0ff"></i><i style="left:71%;animation-delay:-5.0s;animation-duration:4.9s;background:#ff7a2f"></i><i style="left:31%;animation-delay:-3.8s;animation-duration:6.5s;background:#3fe0ff"></i><i style="left:96%;animation-delay:-0.1s;animation-duration:6.1s;background:#ff7a2f"></i><i style="left:77%;animation-delay:-0.3s;animation-duration:6.1s;background:#fff"></i><i style="left:62%;animation-delay:-3.6s;animation-duration:6.7s;background:#3fe0ff"></i><i style="left:93%;animation-delay:-4.7s;animation-duration:4.7s;background:#3fe0ff"></i><i style="left:19%;animation-delay:-5.3s;animation-duration:3.4s;background:#ff7a2f"></i><i style="left:65%;animation-delay:-1.3s;animation-duration:6.9s;background:#3fe0ff"></i><i style="left:82%;animation-delay:-5.1s;animation-duration:4.7s;background:#3fe0ff"></i><i style="left:75%;animation-delay:-2.1s;animation-duration:5.3s;background:#ff7a2f"></i><i style="left:45%;animation-delay:-4.1s;animation-duration:6.7s;background:#fff"></i><i style="left:79%;animation-delay:-4.0s;animation-duration:3.7s;background:#fff"></i><i style="left:71%;animation-delay:-5.4s;animation-duration:5.3s;background:#ff7a2f"></i><i style="left:83%;animation-delay:-5.0s;animation-duration:5.3s;background:#fff"></i><i style="left:17%;animation-delay:-0.4s;animation-duration:6.4s;background:#3fe0ff"></i><i style="left:13%;animation-delay:-2.1s;animation-duration:3.3s;background:#ff7a2f"></i><i style="left:4%;animation-delay:-1.8s;animation-duration:6.1s;background:#ffd23f"></i><i style="left:7%;animation-delay:-3.6s;animation-duration:6.0s;background:#3fe0ff"></i><i style="left:93%;animation-delay:-3.5s;animation-duration:5.2s;background:#fff"></i><i style="left:66%;animation-delay:-1.4s;animation-duration:3.1s;background:#ffd23f"></i><i style="left:11%;animation-delay:-0.6s;animation-duration:5.1s;background:#ff7a2f"></i><i style="left:54%;animation-delay:-1.7s;animation-duration:4.1s;background:#ffd23f"></i><i style="left:45%;animation-delay:-1.9s;animation-duration:6.8s;background:#3fe0ff"></i><i style="left:50%;animation-delay:-2.8s;animation-duration:5.1s;background:#ffd23f"></i><i style="left:81%;animation-delay:-5.8s;animation-duration:6.2s;background:#fff"></i></div><main><h1>WCA Engineering: Rekod Kerja</h1>
+</style></head><body><div id="latar" aria-hidden="true"><svg class="gear g1" viewBox="-100 -100 200 200" style="animation-duration:22s;"><polygon points="78,0 98,7 96,18 75,20 72,30 88,44 82,54 62,47 55,55 64,74 55,81 39,67 30,72 31,93 20,96 10,77 0,78 -7,98 -18,96 -20,75 -30,72 -44,88 -54,82 -47,62 -55,55 -74,64 -81,55 -67,39 -72,30 -93,31 -96,20 -77,10 -78,0 -98,-7 -96,-18 -75,-20 -72,-30 -88,-44 -82,-54 -62,-47 -55,-55 -64,-74 -55,-81 -39,-67 -30,-72 -31,-93 -20,-96 -10,-77 -0,-78 7,-98 18,-96 20,-75 30,-72 44,-88 54,-82 47,-62 55,-55 74,-64 81,-55 67,-39 72,-30 93,-31 96,-20 77,-10" fill="#ff9f1c"/><circle cx="46" cy="0" r="12" fill="#123"/><circle cx="23" cy="40" r="12" fill="#123"/><circle cx="-23" cy="40" r="12" fill="#123"/><circle cx="-46" cy="0" r="12" fill="#123"/><circle cx="-23" cy="-40" r="12" fill="#123"/><circle cx="23" cy="-40" r="12" fill="#123"/><circle r="24" fill="#123"/><circle r="11" fill="#fff"/></svg><svg class="gear g2" viewBox="-100 -100 200 200" style="animation-duration:15s;animation-direction:reverse"><polygon points="78,0 97,10 94,27 73,29 66,42 77,61 65,73 45,63 32,71 31,93 15,97 4,78 -11,77 -24,95 -40,90 -39,68 -51,59 -71,67 -82,54 -69,36 -75,22 -96,18 -98,1 -78,-7 -75,-22 -91,-37 -83,-52 -61,-48 -51,-59 -56,-80 -42,-89 -26,-74 -11,-77 -4,-98 13,-97 18,-76 32,-71 50,-84 63,-75 56,-54 66,-42 87,-44 94,-29 77,-15" fill="#2ec4f1"/><circle cx="46" cy="0" r="12" fill="#123"/><circle cx="23" cy="40" r="12" fill="#123"/><circle cx="-23" cy="40" r="12" fill="#123"/><circle cx="-46" cy="0" r="12" fill="#123"/><circle cx="-23" cy="-40" r="12" fill="#123"/><circle cx="23" cy="-40" r="12" fill="#123"/><circle r="24" fill="#123"/><circle r="11" fill="#fff"/></svg><svg class="gear g3" viewBox="-100 -100 200 200" style="animation-duration:30s;"><polygon points="78,0 98,6 97,15 76,16 74,24 91,36 88,44 68,39 63,46 76,62 70,69 52,58 46,63 53,82 45,87 32,71 24,74 25,95 16,97 8,78 0,78 -6,98 -15,97 -16,76 -24,74 -36,91 -44,88 -39,68 -46,63 -62,76 -69,70 -58,52 -63,46 -82,53 -87,45 -71,32 -74,24 -95,25 -97,16 -78,8 -78,0 -98,-6 -97,-15 -76,-16 -74,-24 -91,-36 -88,-44 -68,-39 -63,-46 -76,-62 -70,-69 -52,-58 -46,-63 -53,-82 -45,-87 -32,-71 -24,-74 -25,-95 -16,-97 -8,-78 -0,-78 6,-98 15,-97 16,-76 24,-74 36,-91 44,-88 39,-68 46,-63 62,-76 69,-70 58,-52 63,-46 82,-53 87,-45 71,-32 74,-24 95,-25 97,-16 78,-8" fill="#ff4d6d"/><circle cx="46" cy="0" r="12" fill="#123"/><circle cx="23" cy="40" r="12" fill="#123"/><circle cx="-23" cy="40" r="12" fill="#123"/><circle cx="-46" cy="0" r="12" fill="#123"/><circle cx="-23" cy="-40" r="12" fill="#123"/><circle cx="23" cy="-40" r="12" fill="#123"/><circle r="24" fill="#123"/><circle r="11" fill="#fff"/></svg><svg class="gear g4" viewBox="-100 -100 200 200" style="animation-duration:17s;animation-direction:reverse"><polygon points="78,0 98,9 95,24 73,26 68,39 80,57 70,69 50,60 39,68 41,89 26,94 14,77 0,78 -9,98 -24,95 -26,73 -39,68 -57,80 -69,70 -60,50 -68,39 -89,41 -94,26 -77,14 -78,0 -98,-9 -95,-24 -73,-26 -68,-39 -80,-57 -70,-69 -50,-60 -39,-68 -41,-89 -26,-94 -14,-77 -0,-78 9,-98 24,-95 26,-73 39,-68 57,-80 69,-70 60,-50 68,-39 89,-41 94,-26 77,-14" fill="#3ddc84"/><circle cx="46" cy="0" r="12" fill="#123"/><circle cx="23" cy="40" r="12" fill="#123"/><circle cx="-23" cy="40" r="12" fill="#123"/><circle cx="-46" cy="0" r="12" fill="#123"/><circle cx="-23" cy="-40" r="12" fill="#123"/><circle cx="23" cy="-40" r="12" fill="#123"/><circle r="24" fill="#123"/><circle r="11" fill="#fff"/></svg><b class="paip p1"></b><b class="paip p2"></b><i style="left:32%;animation-delay:-3.6s;animation-duration:3.5s;background:#3fe0ff"></i><i style="left:82%;animation-delay:-3.5s;animation-duration:5.4s;background:#3fe0ff"></i><i style="left:35%;animation-delay:-3.3s;animation-duration:3.8s;background:#3fe0ff"></i><i style="left:71%;animation-delay:-5.0s;animation-duration:4.9s;background:#ff7a2f"></i><i style="left:31%;animation-delay:-3.8s;animation-duration:6.5s;background:#3fe0ff"></i><i style="left:96%;animation-delay:-0.1s;animation-duration:6.1s;background:#ff7a2f"></i><i style="left:77%;animation-delay:-0.3s;animation-duration:6.1s;background:#fff"></i><i style="left:62%;animation-delay:-3.6s;animation-duration:6.7s;background:#3fe0ff"></i><i style="left:93%;animation-delay:-4.7s;animation-duration:4.7s;background:#3fe0ff"></i><i style="left:19%;animation-delay:-5.3s;animation-duration:3.4s;background:#ff7a2f"></i><i style="left:65%;animation-delay:-1.3s;animation-duration:6.9s;background:#3fe0ff"></i><i style="left:82%;animation-delay:-5.1s;animation-duration:4.7s;background:#3fe0ff"></i><i style="left:75%;animation-delay:-2.1s;animation-duration:5.3s;background:#ff7a2f"></i><i style="left:45%;animation-delay:-4.1s;animation-duration:6.7s;background:#fff"></i><i style="left:79%;animation-delay:-4.0s;animation-duration:3.7s;background:#fff"></i><i style="left:71%;animation-delay:-5.4s;animation-duration:5.3s;background:#ff7a2f"></i><i style="left:83%;animation-delay:-5.0s;animation-duration:5.3s;background:#fff"></i><i style="left:17%;animation-delay:-0.4s;animation-duration:6.4s;background:#3fe0ff"></i><i style="left:13%;animation-delay:-2.1s;animation-duration:3.3s;background:#ff7a2f"></i><i style="left:4%;animation-delay:-1.8s;animation-duration:6.1s;background:#ffd23f"></i><i style="left:7%;animation-delay:-3.6s;animation-duration:6.0s;background:#3fe0ff"></i><i style="left:93%;animation-delay:-3.5s;animation-duration:5.2s;background:#fff"></i><i style="left:66%;animation-delay:-1.4s;animation-duration:3.1s;background:#ffd23f"></i><i style="left:11%;animation-delay:-0.6s;animation-duration:5.1s;background:#ff7a2f"></i><i style="left:54%;animation-delay:-1.7s;animation-duration:4.1s;background:#ffd23f"></i><i style="left:45%;animation-delay:-1.9s;animation-duration:6.8s;background:#3fe0ff"></i><i style="left:50%;animation-delay:-2.8s;animation-duration:5.1s;background:#ffd23f"></i><i style="left:81%;animation-delay:-5.8s;animation-duration:6.2s;background:#fff"></i></div><main><h1>WCA Engineering: Work Records</h1>
 <div class="box" id="login"><label>E-mel<input id="emel" type="email"></label><label>Kata laluan<input id="kata" type="password"></label><button id="masuk">Log masuk</button></div>
 <p id="msg" role="status" style="color:#fff"></p><div id="app" hidden>
 <div class="box">
-<label>Tarikh<input id="tarikh" type="date"></label>
-<label>Nama Penyelia<input id="penyelia" type="text" maxlength="60"></label>
-<label>No. job / Pelanggan<input id="job" type="text" maxlength="100"></label>
-<label>Gambar<input id="gambar" type="file" accept="image/*" capture="environment"></label>
+<label>Date<input id="tarikh" type="date"></label>
+<label>Supervisor Name<input id="penyelia" type="text" maxlength="60"></label>
+<label>Customer<input id="job" type="text" maxlength="100"></label>
+<label>Photos<input id="gambar" type="file" accept="image/*" capture="environment"></label>
 <div id="pilih" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div>
 <label>Pieces<input id="pieces" type="number" min="1" step="1" inputmode="numeric"></label>
-<label>Jenis kerja<select id="jenis"><option value="">Pilih</option><option>Repair</option><option>Create New</option></select></label>
+<label>Job Type<select id="jenis"><option value="">Select</option><option>Repair</option><option>Create New</option></select></label>
 <label>Description<input id="desc" type="text" maxlength="500"></label>
-<label>Status (tidak wajib)<select id="status"><option value="">Tiada</option><option>Baru Sampai</option><option>Sudah Siap</option></select></label>
-<button id="simpan" disabled>Simpan</button>
+<label>Status (optional)<select id="status"><option value="">None</option><option value="Baru Sampai">Just Arrived</option><option value="Sudah Siap">Completed</option></select></label>
+<button id="simpan" disabled>Save</button>
 </div>
-<div class="box"><button id="excel" disabled style="margin-top:0">Muat turun Excel</button><label>Cari (penyelia, job, description)<input id="cari" type="search"></label>
-<label>Ikut tarikh<input id="cariTarikh" type="date"></label>
+<div class="box"><button id="excel" disabled style="margin-top:0">Download Excel</button><label>Search (supervisor, customer, description)<input id="cari" type="search"></label>
+<label>Filter by date<input id="cariTarikh" type="date"></label>
 <div id="senarai"></div></div>
 </div></main><script>
 // ISI DUA BARIS INI
@@ -55,7 +55,7 @@ const SUPABASE_KEY = 'sb_publishable_VHxry1Jl6ubzCuf2MmX5dw_OAWuuGRI';
 const $=i=>document.getElementById(i),say=t=>$('msg').textContent=t;
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),foto=()=>sb.storage.from('gambar');
 let rows=[],gambarBaru=[],edit=null;
-function pratonton(){const P=$('pilih');P.textContent='';gambarBaru.forEach((f,n)=>{const i=new Image();i.src=URL.createObjectURL(f);i.style.cssText='width:64px;height:64px;object-fit:cover';i.alt='Tekan untuk buang';i.title=i.alt;i.onclick=()=>{gambarBaru.splice(n,1);pratonton()};P.append(i)})}
+function pratonton(){const P=$('pilih');P.textContent='';gambarBaru.forEach((f,n)=>{const i=new Image();i.src=URL.createObjectURL(f);i.style.cssText='width:64px;height:64px;object-fit:cover';i.alt='Tap to remove';i.title=i.alt;i.onclick=()=>{gambarBaru.splice(n,1);pratonton()};P.append(i)})}
 $('gambar').onchange=()=>{gambarBaru.push(...$('gambar').files);$('gambar').value='';pratonton()};
 const senaraiGambar=r=>r.gambar_semua||(r.gambar?[r.gambar]:[]);
 try{$('penyelia').value=localStorage.getItem('penyelia')||''}catch(e){}
@@ -63,28 +63,28 @@ const tkh=r=>r.tarikh.split('-').reverse().join('/');
 const now=new Date();$('tarikh').value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 async function muat(){
   const {data,error}=await sb.from('rekod').select('*').order('dicipta',{ascending:false});
-  if(error)return say('Gagal membaca: '+error.message);
+  if(error)return say('Could not load records: '+error.message);
   rows=data;lukis();
 }
 function lukis(){
   const q=$('cari').value.trim().toLowerCase(),h=$('cariTarikh').value;
   const tapis=rows.filter(r=>(!h||r.tarikh===h)&&[r.penyelia||r.nama,r.job,r.description].join(' ').toLowerCase().includes(q));
-  const L=$('senarai');L.textContent=tapis.length?'':'Tiada rekod.';
+  const L=$('senarai');L.textContent=tapis.length?'':'No records.';
   for(const r of tapis){
     const d=document.createElement('div');d.className='row';
     d.style.flexWrap='wrap';
-    for(const g of senaraiGambar(r)){const i=new Image();i.alt='Gambar kerja';d.append(i);foto().createSignedUrl(g,3600).then(x=>{if(x.data){i.src=x.data.signedUrl;i.onclick=()=>window.open(x.data.signedUrl)}})}
-    const t=document.createElement('span');t.style.minWidth='60%';t.textContent=`${r.penyelia||r.nama||'-'}, ${r.pieces} pieces, ${r.jenis} (${tkh(r)}) Job: ${r.job||'-'}. ${r.description||''}`;
+    for(const g of senaraiGambar(r)){const i=new Image();i.alt='Job photo';d.append(i);foto().createSignedUrl(g,3600).then(x=>{if(x.data){i.src=x.data.signedUrl;i.onclick=()=>window.open(x.data.signedUrl)}})}
+    const t=document.createElement('span');t.style.minWidth='60%';t.textContent=`${r.penyelia||r.nama||'-'}, ${r.pieces} pieces, ${r.jenis} (${tkh(r)}) Customer: ${r.job||'-'}. ${r.description||''}`;
     const st=document.createElement('select');st.style.width='auto';
-    for(const v of ['','Baru Sampai','Sudah Siap'])st.add(new Option(v||'Tiada status',v));st.value=r.status||'';
-    st.onchange=async()=>{const {error}=await sb.from('rekod').update({status:st.value||null}).eq('id',r.id);say(error?'Gagal tukar status: '+error.message:'Status dikemas kini.');muat()};
+    for(const [v,n] of [['','No status'],['Baru Sampai','Just Arrived'],['Sudah Siap','Completed']])st.add(new Option(n,v));st.value=r.status||'';
+    st.onchange=async()=>{const {error}=await sb.from('rekod').update({status:st.value||null}).eq('id',r.id);say(error?'Status update failed: '+error.message:'Status updated.');muat()};
     const b=document.createElement('button');b.textContent='Padam';
     b.onclick=async()=>{if(b.textContent==='Padam'){b.textContent='Sahkan?';return}
       const {error}=await sb.from('rekod').delete().eq('id',r.id);
       if(error)return say('Gagal memadam: '+error.message);
       if(senaraiGambar(r).length)await foto().remove(senaraiGambar(r));muat()};
     const e=document.createElement('button');e.textContent='Edit';
-    e.onclick=()=>{edit=r;$('tarikh').value=r.tarikh;$('penyelia').value=r.penyelia||r.nama||'';$('job').value=r.job||'';$('pieces').value=r.pieces;$('jenis').value=r.jenis;$('desc').value=r.description||'';$('status').value=r.status||'';gambarBaru=[];pratonton();$('simpan').textContent='Simpan perubahan';say('Sedang edit. Gambar baru akan ditambah pada gambar lama.');scrollTo(0,0)};
+    e.onclick=()=>{edit=r;$('tarikh').value=r.tarikh;$('penyelia').value=r.penyelia||r.nama||'';$('job').value=r.job||'';$('pieces').value=r.pieces;$('jenis').value=r.jenis;$('desc').value=r.description||'';$('status').value=r.status||'';gambarBaru=[];pratonton();$('simpan').textContent='Save changes';say('Editing. New photos will be added to the existing ones.');scrollTo(0,0)};
     d.append(t,st,e);L.append(d)}
 }
 $('cari').oninput=$('cariTarikh').oninput=lukis;
@@ -96,28 +96,28 @@ const kecil=f=>createImageBitmap(f).then(b=>new Promise(res=>{const k=Math.min(1
 $('simpan').disabled=false;
 $('simpan').onclick=async()=>{
   const tarikh=$('tarikh').value,pieces=Number($('pieces').value),jenis=$('jenis').value,penyelia=$('penyelia').value.trim(),description=$('desc').value.trim()||null,status=$('status').value||null,job=$('job').value.trim();
-  if(!job)return say('Sila isi No. job atau nama pelanggan.');
-  if(!tarikh||!penyelia||!jenis||!Number.isInteger(pieces)||pieces<1)return say('Sila isi tarikh, nama penyelia, pieces dan jenis kerja.');
+  if(!job)return say('Please enter the customer name.');
+  if(!tarikh||!penyelia||!jenis||!Number.isInteger(pieces)||pieces<1)return say('Please fill in date, supervisor name, pieces and job type.');
   $('simpan').disabled=true;
   try{const nama_fail=[];
-    for(const f of gambarBaru){say(`Memuat naik gambar ${nama_fail.length+1}/${gambarBaru.length}…`);
+    for(const f of gambarBaru){say(`Uploading photo ${nama_fail.length+1}/${gambarBaru.length}…`);
       const g=crypto.randomUUID()+'.jpg',u=await foto().upload(g,await kecil(f),{contentType:'image/jpeg'});if(u.error)throw u.error;nama_fail.push(g)}
     const semua=[...(edit?senaraiGambar(edit):[]),...nama_fail];
     const data={tarikh,penyelia,job,pieces,jenis,description,status,gambar:semua[0]||null,gambar_semua:semua};
     const {error}=edit?await sb.from('rekod').update(data).eq('id',edit.id):await sb.from('rekod').insert(data);if(error)throw error;
-    edit=null;$('simpan').textContent='Simpan';
+    edit=null;$('simpan').textContent='Save';
     $('job').value=$('pieces').value=$('jenis').value=$('desc').value=$('status').value='';gambarBaru=[];pratonton();
     try{localStorage.setItem('penyelia',penyelia)}catch(e){}
-    say('Disimpan.');muat();
-  }catch(e){say('Gagal menyimpan: '+e.message)}
+    say('Saved.');muat();
+  }catch(e){say('Save failed: '+e.message)}
   $('simpan').disabled=false};
 $('excel').disabled=false;
-$('excel').onclick=async()=>{say('Menyediakan Excel…');
+$('excel').onclick=async()=>{say('Preparing Excel…');
   const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Rekod');
-  ws.columns=[['Tarikh',14],['Penyelia',18],['Pieces',10],['Jenis kerja',16],['Status',14],['Description',30],['Job / Pelanggan',22],['Gambar',18]].map(([header,width])=>({header,width}));
-  for(const r of rows){const row=ws.addRow([tkh(r),r.penyelia||r.nama,r.pieces,r.jenis,r.status,r.description,r.job]);
+  ws.columns=[['Date',14],['Supervisor',18],['Pieces',10],['Job Type',16],['Status',14],['Description',30],['Customer',22],['Photos',18]].map(([header,width])=>({header,width}));
+  for(const r of rows){const row=ws.addRow([tkh(r),r.penyelia||r.nama,r.pieces,r.jenis,({'Baru Sampai':'Just Arrived','Sudah Siap':'Completed'})[r.status]||'',r.description,r.job]);
     for(const [n,g] of senaraiGambar(r).entries()){const {data}=await foto().download(g);if(!data)continue;row.height=75;ws.getColumn(8+n).width=18;
       const base64=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(data)});
       ws.addImage(wb.addImage({base64,extension:'jpeg'}),{tl:{col:7+n,row:row.number-1},ext:{width:100,height:100}})}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()]));a.download='rekod-wca.xlsx';a.click();say('Excel siap.')};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()]));a.download='rekod-wca.xlsx';a.click();say('Excel ready.')};
 </script></body></html>
