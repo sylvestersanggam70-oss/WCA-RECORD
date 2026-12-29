@@ -1,5 +1,8 @@
 <!doctype html><html lang="ms"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0d2238">
 <title>WCA Engineering Rekod Kerja</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
@@ -16,13 +19,19 @@ button{background:#f0a03c;border:0;font-weight:700;margin-top:14px;cursor:pointe
 <p id="msg" role="status" style="color:#fff"></p><div id="app" hidden>
 <div class="box">
 <label>Tarikh<input id="tarikh" type="date"></label>
-<label>Nama<select id="nama"><option value="">Pilih nama</option><option>Cindy</option><option>Miss Yii</option><option>Agnes</option><option>Yii Ling</option><option>A Ping</option></select></label>
+<label>Nama Penyelia<input id="penyelia" type="text" maxlength="60"></label>
+<label>No. job / Pelanggan<input id="job" type="text" maxlength="100"></label>
 <label>Gambar<input id="gambar" type="file" accept="image/*" capture="environment"></label>
+<div id="pilih" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div>
 <label>Pieces<input id="pieces" type="number" min="1" step="1" inputmode="numeric"></label>
 <label>Jenis kerja<select id="jenis"><option value="">Pilih</option><option>Repair</option><option>Create New</option></select></label>
+<label>Description<input id="desc" type="text" maxlength="500"></label>
+<label>Status (tidak wajib)<select id="status"><option value="">Tiada</option><option>Baru Sampai</option><option>Sudah Siap</option></select></label>
 <button id="simpan" disabled>Simpan</button>
 </div>
-<div class="box"><button id="excel" disabled style="margin-top:0">Muat turun Excel</button><div id="senarai"></div></div>
+<div class="box"><button id="excel" disabled style="margin-top:0">Muat turun Excel</button><label>Cari (penyelia, job, description)<input id="cari" type="search"></label>
+<label>Ikut tarikh<input id="cariTarikh" type="date"></label>
+<div id="senarai"></div></div>
 </div></main><script>
 // ISI DUA BARIS INI
 const SUPABASE_URL = 'https://xzzmuxlgihibqjwisebx.supabase.co';
@@ -30,24 +39,40 @@ const SUPABASE_KEY = 'sb_publishable_VHxry1Jl6ubzCuf2MmX5dw_OAWuuGRI';
 
 const $=i=>document.getElementById(i),say=t=>$('msg').textContent=t;
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),foto=()=>sb.storage.from('gambar');
-let rows=[];
+let rows=[],gambarBaru=[],edit=null;
+function pratonton(){const P=$('pilih');P.textContent='';gambarBaru.forEach((f,n)=>{const i=new Image();i.src=URL.createObjectURL(f);i.style.cssText='width:64px;height:64px;object-fit:cover';i.alt='Tekan untuk buang';i.title=i.alt;i.onclick=()=>{gambarBaru.splice(n,1);pratonton()};P.append(i)})}
+$('gambar').onchange=()=>{gambarBaru.push(...$('gambar').files);$('gambar').value='';pratonton()};
+const senaraiGambar=r=>r.gambar_semua||(r.gambar?[r.gambar]:[]);
+try{$('penyelia').value=localStorage.getItem('penyelia')||''}catch(e){}
 const tkh=r=>r.tarikh.split('-').reverse().join('/');
 const now=new Date();$('tarikh').value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 async function muat(){
   const {data,error}=await sb.from('rekod').select('*').order('dicipta',{ascending:false});
   if(error)return say('Gagal membaca: '+error.message);
-  rows=data;const L=$('senarai');L.textContent=rows.length?'':'Belum ada rekod.';
-  for(const r of rows){
+  rows=data;lukis();
+}
+function lukis(){
+  const q=$('cari').value.trim().toLowerCase(),h=$('cariTarikh').value;
+  const tapis=rows.filter(r=>(!h||r.tarikh===h)&&[r.penyelia||r.nama,r.job,r.description].join(' ').toLowerCase().includes(q));
+  const L=$('senarai');L.textContent=tapis.length?'':'Tiada rekod.';
+  for(const r of tapis){
     const d=document.createElement('div');d.className='row';
-    if(r.gambar){const i=new Image();i.alt='Gambar kerja';d.append(i);foto().createSignedUrl(r.gambar,3600).then(x=>{if(x.data)i.src=x.data.signedUrl})}
-    const t=document.createElement('span');t.textContent=`${r.nama}, ${r.pieces} pieces, ${r.jenis} (${tkh(r)})`;
+    d.style.flexWrap='wrap';
+    for(const g of senaraiGambar(r)){const i=new Image();i.alt='Gambar kerja';d.append(i);foto().createSignedUrl(g,3600).then(x=>{if(x.data){i.src=x.data.signedUrl;i.onclick=()=>window.open(x.data.signedUrl)}})}
+    const t=document.createElement('span');t.style.minWidth='60%';t.textContent=`${r.penyelia||r.nama||'-'}, ${r.pieces} pieces, ${r.jenis} (${tkh(r)}) Job: ${r.job||'-'}. ${r.description||''}`;
+    const st=document.createElement('select');st.style.width='auto';
+    for(const v of ['','Baru Sampai','Sudah Siap'])st.add(new Option(v||'Tiada status',v));st.value=r.status||'';
+    st.onchange=async()=>{const {error}=await sb.from('rekod').update({status:st.value||null}).eq('id',r.id);say(error?'Gagal tukar status: '+error.message:'Status dikemas kini.');muat()};
     const b=document.createElement('button');b.textContent='Padam';
     b.onclick=async()=>{if(b.textContent==='Padam'){b.textContent='Sahkan?';return}
       const {error}=await sb.from('rekod').delete().eq('id',r.id);
       if(error)return say('Gagal memadam: '+error.message);
-      if(r.gambar)await foto().remove([r.gambar]);muat()};
-    d.append(t,b);L.append(d)}
+      if(senaraiGambar(r).length)await foto().remove(senaraiGambar(r));muat()};
+    const e=document.createElement('button');e.textContent='Edit';
+    e.onclick=()=>{edit=r;$('tarikh').value=r.tarikh;$('penyelia').value=r.penyelia||r.nama||'';$('job').value=r.job||'';$('pieces').value=r.pieces;$('jenis').value=r.jenis;$('desc').value=r.description||'';$('status').value=r.status||'';gambarBaru=[];pratonton();$('simpan').textContent='Simpan perubahan';say('Sedang edit. Gambar baru akan ditambah pada gambar lama.');scrollTo(0,0)};
+    d.append(t,st,e,b);L.append(d)}
 }
+$('cari').oninput=$('cariTarikh').oninput=lukis;
 function papar(session){$('login').hidden=!!session;$('app').hidden=!session;if(session)muat()}
 sb.auth.getSession().then(x=>papar(x.data.session));
 $('masuk').onclick=async()=>{const {data,error}=await sb.auth.signInWithPassword({email:$('emel').value,password:$('kata').value});
@@ -55,22 +80,29 @@ $('masuk').onclick=async()=>{const {data,error}=await sb.auth.signInWithPassword
 const kecil=f=>createImageBitmap(f).then(b=>new Promise(res=>{const k=Math.min(1,1000/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);c.toBlob(res,'image/jpeg',.75)}));
 $('simpan').disabled=false;
 $('simpan').onclick=async()=>{
-  const tarikh=$('tarikh').value,nama=$('nama').value,pieces=Number($('pieces').value),jenis=$('jenis').value,f=$('gambar').files[0];
-  if(!tarikh||!nama||!jenis||!Number.isInteger(pieces)||pieces<1)return say('Sila isi tarikh, nama, pieces dan jenis kerja.');
-  $('simpan').disabled=true;say('Menyimpan…');
-  try{let gambar=null;
-    if(f){gambar=crypto.randomUUID()+'.jpg';const u=await foto().upload(gambar,await kecil(f),{contentType:'image/jpeg'});if(u.error)throw u.error}
-    const {error}=await sb.from('rekod').insert({tarikh,nama,pieces,jenis,gambar});if(error)throw error;
-    $('gambar').value=$('pieces').value=$('jenis').value='';say('Disimpan.');muat();
+  const tarikh=$('tarikh').value,pieces=Number($('pieces').value),jenis=$('jenis').value,penyelia=$('penyelia').value.trim(),description=$('desc').value.trim()||null,status=$('status').value||null,job=$('job').value.trim();
+  if(!job)return say('Sila isi No. job atau nama pelanggan.');
+  if(!tarikh||!penyelia||!jenis||!Number.isInteger(pieces)||pieces<1)return say('Sila isi tarikh, nama penyelia, pieces dan jenis kerja.');
+  $('simpan').disabled=true;
+  try{const nama_fail=[];
+    for(const f of gambarBaru){say(`Memuat naik gambar ${nama_fail.length+1}/${gambarBaru.length}…`);
+      const g=crypto.randomUUID()+'.jpg',u=await foto().upload(g,await kecil(f),{contentType:'image/jpeg'});if(u.error)throw u.error;nama_fail.push(g)}
+    const semua=[...(edit?senaraiGambar(edit):[]),...nama_fail];
+    const data={tarikh,penyelia,job,pieces,jenis,description,status,gambar:semua[0]||null,gambar_semua:semua};
+    const {error}=edit?await sb.from('rekod').update(data).eq('id',edit.id):await sb.from('rekod').insert(data);if(error)throw error;
+    edit=null;$('simpan').textContent='Simpan';
+    $('job').value=$('pieces').value=$('jenis').value=$('desc').value=$('status').value='';gambarBaru=[];pratonton();
+    try{localStorage.setItem('penyelia',penyelia)}catch(e){}
+    say('Disimpan.');muat();
   }catch(e){say('Gagal menyimpan: '+e.message)}
   $('simpan').disabled=false};
 $('excel').disabled=false;
 $('excel').onclick=async()=>{say('Menyediakan Excel…');
   const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Rekod');
-  ws.columns=[['Tarikh',14],['Nama',16],['Pieces',10],['Jenis kerja',16],['Gambar',18]].map(([header,width])=>({header,width}));
-  for(const r of rows){const row=ws.addRow([tkh(r),r.nama,r.pieces,r.jenis]);
-    if(r.gambar){const {data}=await foto().download(r.gambar);if(data){row.height=75;
+  ws.columns=[['Tarikh',14],['Penyelia',18],['Pieces',10],['Jenis kerja',16],['Status',14],['Description',30],['Job / Pelanggan',22],['Gambar',18]].map(([header,width])=>({header,width}));
+  for(const r of rows){const row=ws.addRow([tkh(r),r.penyelia||r.nama,r.pieces,r.jenis,r.status,r.description,r.job]);
+    for(const [n,g] of senaraiGambar(r).entries()){const {data}=await foto().download(g);if(!data)continue;row.height=75;ws.getColumn(8+n).width=18;
       const base64=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(data)});
-      ws.addImage(wb.addImage({base64,extension:'jpeg'}),{tl:{col:4,row:row.number-1},ext:{width:100,height:100}})}}}
+      ws.addImage(wb.addImage({base64,extension:'jpeg'}),{tl:{col:7+n,row:row.number-1},ext:{width:100,height:100}})}}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()]));a.download='rekod-wca.xlsx';a.click();say('Excel siap.')};
 </script></body></html>
